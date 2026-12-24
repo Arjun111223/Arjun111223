@@ -1,5 +1,5 @@
 <a href="https://arjun111223.github.io/">
-  <img src="assets/header.svg" width="100%" alt="Arjun. I build from first principles: Raft consensus, a SQL engine, a Kafka-style log; threat hunting; ML pipelines; guard-railed AI agents.">
+  <img src="assets/header.svg" width="100%" alt="Arjun Chambarge. I build AI systems, then I try to break them.">
 </a>
 
 <p align="center">
@@ -8,7 +8,7 @@
   <a href="#flagship-projects"><img src="https://img.shields.io/badge/focus-AI_·_ML_·_Security_·_Systems-f472b6?style=for-the-badge&labelColor=0b1120" alt="Focus: AI, ML, Security, Systems"></a>
 </p>
 
-I like building the thing underneath the tool: a Raft key-value store instead of etcd, a SQL engine with a cost-based optimiser instead of SQLite, a GPT-style transformer in NumPy with every gradient derived by hand. Then I check whether the numbers are honest. When a first version of my fraud model scored ROC-AUC 1.000 and my intrusion detector scored 100%, I treated both as bugs and made the data harder until the task was real.
+I build the systems underneath the tools: Raft instead of etcd, a SQL engine instead of SQLite, a transformer in NumPy with every gradient derived by hand. Then I check the numbers are honest, because a perfect first score is usually a bug.
 
 ### See it run
 

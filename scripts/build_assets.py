@@ -1,14 +1,15 @@
 #!/usr/bin/env python3
 """Draw the animated SVGs used by the profile README.
 
-Every image is plain SVG with CSS and SMIL animation, no JavaScript and no
-external fonts, so it animates inside GitHub's <img> sandbox. Layouts that
+Every image is plain SVG with CSS and SMIL animation and no JavaScript; the
+header embeds its one font, so it animates inside GitHub's <img> sandbox. Layouts that
 would be tedious by hand (the header network, the PhishGraph clusters, the
 CivicSignal timeline) are generated from a fixed seed, so a rebuild is
 byte-identical.
 
     python scripts/build_assets.py
 """
+import base64
 import math
 import os
 import random
@@ -42,14 +43,14 @@ def write(name, svg):
 
 # --------------------------------------------------------------------- header
 def header():
-    W, H = 1200, 420
+    W, H = 1200, 460
     rnd = random.Random(7)
 
     # A constellation on the right half: nodes kept apart, each wired to its
     # two nearest neighbours, with packets running along some of the wires.
     nodes = []
     while len(nodes) < 28:
-        p = (rnd.uniform(770, 1170), rnd.uniform(36, 384))
+        p = (rnd.uniform(770, 1170), rnd.uniform(36, 424))
         if all(math.dist(p, q) > 52 for q in nodes):
             nodes.append(p)
     edges = set()
@@ -89,53 +90,64 @@ def header():
             % (tones[k % 3], f(dur), f(rnd.uniform(0, dur)), f(x1), f(y1), f(x2), f(y2), f(dur), f(rnd.uniform(0, dur)))
         )
 
-    # Typed command: a clip that widens one character at a time.
-    prompt, cmd = "arjun@github:~$ ", "whoami"
-    cw, px, py = 10.8, 72, 104
-    start = px + len(prompt) * cw
-    steps = [f(i * cw) for i in range(len(cmd) + 1)]
-    cursor_x = [f(start + i * cw) for i in range(len(cmd) + 1)]
-    kt = ";".join(f(i / len(cmd)) for i in range(len(cmd) + 1))
-
-    lines = [
-        ("Raft consensus, a SQL engine, a Kafka-style log", CYAN),
-        ("threat hunting that finds the intrusion in noise", PINK),
-        ("ML pipelines that refuse to invent numbers", LIME),
-        ("AI agents with guardrails and a red-team gate", VIOLET),
-    ]
-    rot = "".join(
-        '<text class="sans rot" style="animation-delay:%ss" x="72" y="292" font-size="25" fill="%s">%s</text>'
-        % (i * 4, c, t) for i, (t, c) in enumerate(lines)
+    # Instrument Serif (SIL OFL, assets/fonts) is embedded so the headline
+    # renders in the same face as the portfolio, inside GitHub's <img> sandbox.
+    def font_b64(name):
+        with open(os.path.join(OUT, "fonts", name), "rb") as fh:
+            return base64.b64encode(fh.read()).decode()
+    serif = (
+        "@font-face{font-family:'IS';font-style:normal;src:url(data:font/woff2;base64,%s) format('woff2')}"
+        "@font-face{font-family:'IS';font-style:italic;src:url(data:font/woff2;base64,%s) format('woff2')}"
+        ".serif{font-family:'IS','Iowan Old Style',Georgia,serif}"
+        % (font_b64("instrument-serif-normal.woff2"), font_b64("instrument-serif-italic.woff2"))
     )
+
+    # Two headlines on the same lines. The lens is an opaque glass disk that
+    # covers the front one; the back one is drawn only inside it. The lens sweeps on
+    # its own, because an image on GitHub cannot follow the cursor.
+    X, Y0, LH, FS = 72, 228, 50, 48
+    front = [("I build AI systems,", INK, ""), ("then I try", INK, ""), ("to break them.", CYAN, ' font-style="italic"')]
+    back = [("I teach robot arms,", INK, ""), ("then I sweep", INK, ""), ("every grasp that fails.", PINK, ' font-style="italic"')]
+    def lines_svg(rows):
+        return "".join('<text class="serif" x="%d" y="%d" font-size="%d"%s fill="%s">%s</text>' % (X, Y0 + i * LH, FS, it, c, t)
+                       for i, (t, c, it) in enumerate(rows))
+    path = [(40, 205), (400, 215), (190, 270), (470, 318), (150, 320), (40, 205)]
+    kt = "0;.2;.4;.62;.84;1"
+    spl = ";".join([".45 0 .55 1"] * 5)
+    vals = ";".join("%d %d" % p for p in path)
+    lens_anim = ('<animateTransform attributeName="transform" type="translate" values="%s" keyTimes="%s" calcMode="spline" '
+                 'keySplines="%s" dur="11s" begin="2.4s" repeatCount="indefinite" fill="freeze"/>' % (vals, kt, spl))
+    lx, ly = path[0]
 
     chips, cx = [], 72
     for label, n, c in [("AI", 4, CYAN), ("ML", 4, LIME), ("SECURITY", 4, PINK), ("SYSTEMS", 4, VIOLET), ("FUSION", 2, AMBER)]:
         text = "%s \u00d7%d" % (label, n)
         w = len(text) * 8.6 + 26
         chips.append(
-            '<g class="chip" style="animation-delay:%ss"><rect x="%s" y="336" width="%s" height="30" rx="15" '
+            '<g class="chip" style="animation-delay:%ss"><rect x="%s" y="404" width="%s" height="30" rx="15" '
             'fill="%s" fill-opacity=".08" stroke="%s" stroke-opacity=".55"/>'
-            '<text class="mono" x="%s" y="356" font-size="13" fill="%s" text-anchor="middle">%s</text></g>'
-            % (f(1.6 + len(chips) * 0.12), f(cx), f(w), c, c, f(cx + w / 2), c, text)
+            '<text class="mono" x="%s" y="424" font-size="13" fill="%s" text-anchor="middle">%s</text></g>'
+            % (f(2.0 + len(chips) * 0.12), f(cx), f(w), c, c, f(cx + w / 2), c, text)
         )
         cx += w + 10
 
-    svg = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" aria-label="Arjun. I build from first principles.">
+    svg = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" aria-label="Arjun Chambarge. I build AI systems, then I try to break them.">
 <defs>
 <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{BG}"/><stop offset="1" stop-color="{BG2}"/></linearGradient>
 <radialGradient id="gc"><stop offset="0" stop-color="{CYAN}" stop-opacity=".30"/><stop offset="1" stop-color="{CYAN}" stop-opacity="0"/></radialGradient>
 <radialGradient id="gv"><stop offset="0" stop-color="{VIOLET}" stop-opacity=".32"/><stop offset="1" stop-color="{VIOLET}" stop-opacity="0"/></radialGradient>
 <radialGradient id="gp"><stop offset="0" stop-color="{PINK}" stop-opacity=".22"/><stop offset="1" stop-color="{PINK}" stop-opacity="0"/></radialGradient>
-<linearGradient id="name" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="520" y2="0" spreadMethod="reflect">
+<linearGradient id="name" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="620" y2="0" spreadMethod="reflect">
 <stop offset="0" stop-color="{CYAN}"/><stop offset=".5" stop-color="{VIOLET}"/><stop offset="1" stop-color="{PINK}"/>
-<animateTransform attributeName="gradientTransform" type="translate" from="0 0" to="1040 0" dur="9s" repeatCount="indefinite"/>
+<animateTransform attributeName="gradientTransform" type="translate" from="0 0" to="1240 0" dur="10s" repeatCount="indefinite"/>
 </linearGradient>
-<linearGradient id="fade" x1="0" x2="1"><stop offset="0" stop-color="{BG}" stop-opacity=".55"/><stop offset=".5" stop-color="{BG}" stop-opacity=".45"/><stop offset=".72" stop-color="{BG}" stop-opacity="0"/></linearGradient>
+<linearGradient id="fade" x1="0" x2="1"><stop offset="0" stop-color="{BG}" stop-opacity=".6"/><stop offset=".5" stop-color="{BG}" stop-opacity=".5"/><stop offset=".72" stop-color="{BG}" stop-opacity="0"/></linearGradient>
 <linearGradient id="rule" x1="0" x2="1"><stop offset="0" stop-color="{CYAN}"/><stop offset=".5" stop-color="{VIOLET}"/><stop offset="1" stop-color="{PINK}"/></linearGradient>
 <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="{LINE}"/></pattern>
-<clipPath id="type"><rect x="{start}" y="80" height="34" width="0"><animate attributeName="width" values="{steps}" keyTimes="{kt}" dur="1s" begin=".5s" calcMode="discrete" fill="freeze"/></rect></clipPath>
+<radialGradient id="glass"><stop offset="0" stop-color="#0c1628"/><stop offset=".85" stop-color="#08101e"/><stop offset="1" stop-color="{CYAN}" stop-opacity=".25"/></radialGradient>
+<mask id="inside" maskUnits="userSpaceOnUse" x="0" y="0" width="{W}" height="{H}"><g transform="translate({lx} {ly})">{lens}<circle r="64" fill="#fff"/></g></mask>
 </defs>
-<style>{FONTS}
+<style>{FONTS}{serif}
 .blob{{animation:drift 16s ease-in-out infinite alternate}}
 .b2{{animation-duration:21s;animation-direction:alternate-reverse}}
 .b3{{animation-duration:26s}}
@@ -144,38 +156,37 @@ def header():
 @keyframes tw{{0%,100%{{opacity:.35}}50%{{opacity:1}}}}
 .in{{opacity:0;animation:up .9s cubic-bezier(.2,.8,.2,1) forwards}}
 @keyframes up{{from{{opacity:0;transform:translateY(14px)}}to{{opacity:1;transform:none}}}}
-.rot{{opacity:0;animation:rot 16s ease-in-out infinite backwards}}
-@keyframes rot{{0%{{opacity:0;transform:translateY(10px)}}3%{{opacity:1;transform:none}}22%{{opacity:1;transform:none}}25%{{opacity:0;transform:translateY(-10px)}}100%{{opacity:0}}}}
 .chip{{opacity:0;animation:up .7s ease-out forwards}}
-.blink{{animation:blink 1.05s steps(1) infinite}}
-@keyframes blink{{50%{{opacity:0}}}}
+.dot{{animation:tw 2s ease-in-out infinite}}
 .scan{{animation:scan 7s linear infinite}}
 @keyframes scan{{from{{transform:translateY(-40px)}}to{{transform:translateY({H}px)}}}}
 </style>
 <rect width="{W}" height="{H}" fill="url(#bg)"/>
 <circle class="blob" cx="980" cy="90" r="300" fill="url(#gv)"/>
-<circle class="blob b2" cx="260" cy="380" r="280" fill="url(#gc)"/>
-<circle class="blob b3" cx="700" cy="420" r="240" fill="url(#gp)"/>
+<circle class="blob b2" cx="260" cy="420" r="280" fill="url(#gc)"/>
+<circle class="blob b3" cx="700" cy="460" r="240" fill="url(#gp)"/>
 <rect width="{W}" height="{H}" fill="url(#dots)" opacity=".55"/>
 {wires}
 <g>{dots}</g>
 <g>{packets}</g>
 <rect width="{W}" height="{H}" fill="url(#fade)"/>
 <rect class="scan" x="0" y="0" width="{W}" height="40" fill="{CYAN}" opacity=".025"/>
-<text class="mono" x="{px}" y="{py}" font-size="18" fill="{INK3}" textLength="{plen}" lengthAdjust="spacingAndGlyphs" xml:space="preserve">{prompt}</text>
-<text class="mono" x="{start}" y="{py}" font-size="18" fill="{CYAN}" clip-path="url(#type)" textLength="{clen}" lengthAdjust="spacingAndGlyphs">{cmd}</text>
-<rect class="blink" x="{start}" y="88" width="10" height="20" fill="{CYAN}"><animate attributeName="x" values="{cursor_x}" keyTimes="{kt}" dur="1s" begin=".5s" calcMode="discrete" fill="freeze"/></rect>
-<g class="in" style="animation-delay:1.5s"><text class="sans" x="68" y="200" font-size="96" font-weight="800" letter-spacing="-2" fill="url(#name)">Arjun</text></g>
-<rect class="in" style="animation-delay:1.7s" x="72" y="218" width="120" height="3" rx="1.5" fill="url(#rule)"/>
-<g class="in" style="animation-delay:1.8s"><text class="sans" x="72" y="258" font-size="25" fill="{INK}">I build from first principles:</text></g>
-<g>{rot}</g>
+<g class="in" style="animation-delay:.2s"><text class="sans" x="68" y="104" font-size="64" font-weight="800" letter-spacing="-1.5" fill="url(#name)">Arjun Chambarge</text></g>
+<rect class="in" style="animation-delay:.4s" x="72" y="122" width="140" height="3" rx="1.5" fill="url(#rule)"/>
+<g class="in" style="animation-delay:.6s"><circle class="dot" cx="77" cy="157" r="4" fill="{CYAN}"/><text class="mono" x="90" y="162" font-size="14" letter-spacing="2" fill="{INK2}">INDUSTRIAL ML &amp; IOT INTERNSHIP</text></g>
+<g class="in" style="animation-delay:.9s">
+{front}
+<g transform="translate({lx} {ly})">{lens}<circle r="64" fill="url(#glass)"/></g>
+<g mask="url(#inside)">{back}</g>
+<g transform="translate({lx} {ly})">{lens}<circle r="64" fill="none" stroke="{CYAN}" stroke-opacity=".6" stroke-width="1.5"/></g>
+</g>
+<g class="in" style="animation-delay:1.6s"><rect x="72" y="372" width="36" height="1" fill="{INK3}"/><text class="mono" x="118" y="377" font-size="12" letter-spacing="2.5" fill="{INK3}">LOOK CLOSER</text></g>
 {chips}
 </svg>
 """.format(
-        W=W, H=H, BG=BG, BG2=BG2, CYAN=CYAN, VIOLET=VIOLET, PINK=PINK, LINE=LINE, INK=INK, INK3=INK3,
-        FONTS=FONTS, wires=wires, dots="".join(dots), packets="".join(packets), start=f(start),
-        steps=";".join(steps), cursor_x=";".join(cursor_x), kt=kt, px=px, py=py, prompt=prompt,
-        plen=f(len(prompt) * cw), clen=f(len(cmd) * cw - 1.5), cmd=cmd, rot=rot, chips="".join(chips),
+        W=W, H=H, BG=BG, BG2=BG2, CYAN=CYAN, VIOLET=VIOLET, PINK=PINK, LINE=LINE, INK2=INK2, INK3=INK3,
+        FONTS=FONTS, serif=serif, wires=wires, dots="".join(dots), packets="".join(packets),
+        front=lines_svg(front), back=lines_svg(back), lens=lens_anim, lx=lx, ly=ly, chips="".join(chips),
     )
     write("header.svg", svg)
 
