@@ -173,7 +173,7 @@ def header():
 <rect class="scan" x="0" y="0" width="{W}" height="40" fill="{CYAN}" opacity=".025"/>
 <g class="in" style="animation-delay:.2s"><text class="sans" x="68" y="104" font-size="64" font-weight="800" letter-spacing="-1.5" fill="url(#name)">Arjun Chambarge</text></g>
 <rect class="in" style="animation-delay:.4s" x="72" y="122" width="140" height="3" rx="1.5" fill="url(#rule)"/>
-<g class="in" style="animation-delay:.6s"><circle class="dot" cx="77" cy="157" r="4" fill="{CYAN}"/><text class="mono" x="90" y="162" font-size="14" letter-spacing="2" fill="{INK2}">INDUSTRIAL ML &amp; IOT INTERNSHIP</text></g>
+<g class="in" style="animation-delay:.6s"><circle class="dot" cx="77" cy="157" r="4" fill="{CYAN}"/><text class="mono" x="90" y="162" font-size="14" letter-spacing="2" fill="{INK2}">AI · SOFTWARE ENGINEER · ML · IOT</text></g>
 <g class="in" style="animation-delay:.9s">
 {front}
 <g transform="translate({lx} {ly})">{lens}<circle r="64" fill="url(#glass)"/></g>
