@@ -4,7 +4,7 @@
 
 <p align="center">
   <a href="https://arjun111223.github.io/"><img src="https://img.shields.io/badge/portfolio-arjun111223.github.io-22d3ee?style=for-the-badge&labelColor=0b1120" alt="Portfolio"></a>
-  <a href="#four-tracks-one-habit"><img src="https://img.shields.io/badge/builds-18-8b5cf6?style=for-the-badge&labelColor=0b1120" alt="18 builds"></a>
+  <a href="#four-tracks-one-habit"><img src="https://img.shields.io/badge/builds-19-8b5cf6?style=for-the-badge&labelColor=0b1120" alt="19 builds"></a>
   <a href="#flagship-projects"><img src="https://img.shields.io/badge/focus-AI_·_ML_·_Security_·_Systems-f472b6?style=for-the-badge&labelColor=0b1120" alt="Focus: AI, ML, Security, Systems"></a>
 </p>
 
@@ -25,6 +25,7 @@ I build the systems underneath the tools: Raft instead of etcd, a SQL engine ins
 
 | | |
 |---|---|
+| [**WorkMate AI**](https://github.com/Arjun111223/workmate-ai) | A desktop AI coworker built around a robot character I designed. Click it and speak: a LangGraph agent plans the request, asks before anything sensitive, operates the PC (apps, files, documents, Excel and Word, browser) and answers out loud. One permission gate, no shell. 90 tests. |
 | [**CivicSignal**](https://github.com/Arjun111223/civicsignal) | Finds the civic problems a city keeps failing to fix. Groups English, Hindi and Marathi complaints into persistent problems with fused semantic, geographic and temporal clustering, then flags repairs that did not hold. 77 tests. |
 | [**PhishGraph**](https://github.com/Arjun111223/Phishgraph) | Detects coordinated phishing campaigns, not just single phish: a graph of messages, domains, IPs, registrars and kit fingerprints, Louvain communities, and an explanation for every link it draws. |
 | [**Revenue Intelligence System**](https://github.com/Arjun111223/Revenue-intelligence-system) | Retail BI on 541,909 transactions: explains why revenue moved, forecasts, segments customers, and answers plain-English questions, rejecting any number that does not trace back to a real query. |
