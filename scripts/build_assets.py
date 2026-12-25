@@ -448,9 +448,67 @@ def radar():
          "UEBA baselines and 8 detection rules over 7 days of auth, process, network and cloud logs.")
 
 
+# --------------------------------------------------------------- WorkMate card
+def workmate():
+    """The WorkMate robot (my own character design) walking through one request.
+
+    The robot is a sprite sheet rendered from the app's real animation rig
+    (tools/render_sprite.py in the workmate-ai repo) and stepped with SMIL, so
+    it animates inside GitHub's <img> sandbox like the other cards."""
+    import json
+    sheet = os.path.join(OUT, "workmate-sprite.webp")
+    meta = json.load(open(os.path.join(OUT, "workmate-sprite.json"), encoding="utf-8"))
+    n, cols, w, h, fps = meta["frames"], meta["cols"], meta["w"], meta["h"], meta["fps"]
+    rows = (n + cols - 1) // cols
+    D = n / fps
+    with open(sheet, "rb") as fh:
+        data = base64.b64encode(fh.read()).decode()
+    steps = ";".join("%d %d" % (-(i % cols) * w, -(i // cols) * h) for i in range(n))
+    rx, ry = 34, 86
+    parts = [
+        '<ellipse cx="%s" cy="%s" rx="62" ry="7" fill="%s" opacity=".10"/>' % (rx + w // 2, ry + h - 4, CYAN),
+        '<svg x="{x}" y="{y}" width="{w}" height="{h}" viewBox="0 0 {w} {h}" overflow="hidden"><g>'
+        '<animateTransform attributeName="transform" type="translate" calcMode="discrete" values="{v}" dur="{D}s" repeatCount="indefinite"/>'
+        '<image width="{sw}" height="{sh}" href="data:image/webp;base64,{d}"/></g></svg>'
+        .format(x=rx, y=ry, w=w, h=h, v=steps, D=f(D), sw=cols * w, sh=rows * h, d=data),
+    ]
+    # start time of each state in the sprite's loop (seconds)
+    t0, starts = 0.0, {}
+    for name, secs in meta["states"]:
+        starts[name] = t0
+        t0 += secs
+    stages = [("LISTENING", "listening", "\u201cFind my budget plan and open it\u201d", CYAN),
+              ("THINKING", "thinking", "works out what you want", VIOLET),
+              ("PLANNING", "planning", "search_computer \u2192 open_path", VIOLET),
+              ("WORKING", "working", "searches every drive", CYAN),
+              ("WAITING_APPROVAL", "approval", "sensitive steps always ask first", AMBER),
+              ("COMPLETED", "done", "Budget Plan Final.xlsx is open", LIME)]
+    for i, (state, label, text, col) in enumerate(stages):
+        y = 100 + i * 29
+        t = starts[state] / D
+        nxt = (starts[stages[i + 1][0]] / D) if i + 1 < len(stages) else .96
+        parts.append(
+            '<rect x="252" y="{ry}" width="324" height="22" rx="5" fill="{c}" fill-opacity="0">'
+            '<animate attributeName="fill-opacity" values="0;0;.16;.16;.05;.05;0" keyTimes="0;{t};{t1};{tn};{tn1};.96;1" dur="{D}s" repeatCount="indefinite"/></rect>'
+            '<text class="mono" x="262" y="{ty}" font-size="11.5" fill="{i3}">{label}'
+            '<animate attributeName="fill" values="{i3};{i3};{c};{c};{i3}" keyTimes="0;{t};{t1};.96;1" dur="{D}s" repeatCount="indefinite"/></text>'
+            '<text class="sans" x="338" y="{ty}" font-size="12.5" fill="{i3}">{text}'
+            '<animate attributeName="fill" values="{i3};{i3};{ink};{ink};{i3}" keyTimes="0;{t};{t1};.96;1" dur="{D}s" repeatCount="indefinite"/></text>'
+            .format(ry=y - 15, ty=y, c=col, i3=INK3, ink=INK, label=label, text=text, D=f(D),
+                    t=f(max(t, .001)), t1=f(t + .015), tn=f(nxt), tn1=f(min(nxt + .015, .955)))
+        )
+    parts.append(
+        '<text class="mono" x="262" y="286" font-size="11.5" fill="%s">click <tspan fill="%s">talk</tspan> \u00b7 '
+        'double-click <tspan fill="%s">chat</tspan> \u00b7 <tspan fill="%s">no shell</tspan></text>' % (INK2, CYAN, CYAN, LIME)
+    )
+    card("card-workmate.svg", "workmate-ai", "A desktop coworker you can talk to", "AI AGENT", CYAN, "".join(parts),
+         "My own robot design, animated part by part. Every action passes one permission gate.")
+
+
 if __name__ == "__main__":
     header()
     raft()
     phishgraph()
     civicsignal()
     radar()
+    workmate()

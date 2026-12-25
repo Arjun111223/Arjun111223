@@ -1,0 +1,1 @@
+{"frames": 96, "cols": 12, "w": 189, "h": 200, "fps": 8, "states": [["IDLE", 1.5], ["LISTENING", 2.0], ["THINKING", 1.5], ["PLANNING", 1.5], ["WORKING", 2.5], ["WAITING_APPROVAL", 1.5], ["COMPLETED", 1.5]]}

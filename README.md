@@ -18,7 +18,7 @@ I build the systems underneath the tools: Raft instead of etcd, a SQL engine ins
 </p>
 <p align="center">
   <a href="https://github.com/Arjun111223/civicsignal"><img src="assets/card-civicsignal.svg" width="49%" alt="CivicSignal: three bursts of complaints, each closed by officials, each returning after 15, then 9, then 6 days."></a>
-  <a href="https://github.com/Arjun111223/sec-04-siem-threat-hunting"><img src="assets/card-siem.svg" width="49%" alt="SIEM: a radar sweeps 2,090 events while the kill chain lights up stage by stage, from brute force to exfiltration, ending in 14 detections and 2 incidents."></a>
+  <a href="https://github.com/Arjun111223/workmate-ai"><img src="assets/card-workmate.svg" width="49%" alt="WorkMate AI: the robot I designed listens to a request, thinks, plans, searches every drive, asks before anything sensitive and celebrates when the file is open."></a>
 </p>
 
 ### Flagship projects
