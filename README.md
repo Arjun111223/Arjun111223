@@ -13,8 +13,8 @@ I build the systems underneath the tools: Raft instead of etcd, a SQL engine ins
 ### See it run
 
 <p align="center">
-  <a href="https://github.com/Arjun111223/sw-01-raft-kv-store"><img src="assets/card-raft.svg" width="49%" alt="Raft: a leader sends AppendEntries heartbeats to four followers, each heartbeat resetting their election timers, while entries in the leader's log commit once a majority has them."></a>
-  <a href="https://github.com/Arjun111223/Phishgraph"><img src="assets/card-phishgraph.svg" width="49%" alt="PhishGraph: scattered phishing messages are pulled into three campaigns around the shared domains and infrastructure that link them."></a>
+  <a href="https://github.com/Arjun111223/raft-kv-store"><img src="assets/card-raft.svg" width="49%" alt="Raft: a leader sends AppendEntries heartbeats to four followers, each heartbeat resetting their election timers, while entries in the leader's log commit once a majority has them."></a>
+  <a href="https://github.com/Arjun111223/phishgraph"><img src="assets/card-phishgraph.svg" width="49%" alt="PhishGraph: scattered phishing messages are pulled into three campaigns around the shared domains and infrastructure that link them."></a>
 </p>
 <p align="center">
   <a href="https://github.com/Arjun111223/civicsignal"><img src="assets/card-civicsignal.svg" width="49%" alt="CivicSignal: three bursts of complaints, each closed by officials, each returning after 15, then 9, then 6 days."></a>
@@ -27,20 +27,20 @@ I build the systems underneath the tools: Raft instead of etcd, a SQL engine ins
 |---|---|
 | [**WorkMate AI**](https://github.com/Arjun111223/workmate-ai) | A desktop AI coworker built around a robot character I designed. Click it and speak: a LangGraph agent plans the request, asks before anything sensitive, operates the PC (apps, files, documents, Excel and Word, browser) and answers out loud. One permission gate, no shell. 90 tests. |
 | [**CivicSignal**](https://github.com/Arjun111223/civicsignal) | Finds the civic problems a city keeps failing to fix. Groups English, Hindi and Marathi complaints into persistent problems with fused semantic, geographic and temporal clustering, then flags repairs that did not hold. 77 tests. |
-| [**PhishGraph**](https://github.com/Arjun111223/Phishgraph) | Detects coordinated phishing campaigns, not just single phish: a graph of messages, domains, IPs, registrars and kit fingerprints, Louvain communities, and an explanation for every link it draws. |
-| [**Revenue Intelligence System**](https://github.com/Arjun111223/Revenue-intelligence-system) | Retail BI on 541,909 transactions: explains why revenue moved, forecasts, segments customers, and answers plain-English questions, rejecting any number that does not trace back to a real query. |
-| [**AI SOC Copilot**](https://github.com/Arjun111223/x-01-ai-soc-copilot) | Raw logs to incident report: SIEM detections, an ML escalation score, RAG over response playbooks, and a policy gate on every proposed action. |
+| [**PhishGraph**](https://github.com/Arjun111223/phishgraph) | Detects coordinated phishing campaigns, not just single phish: a graph of messages, domains, IPs, registrars and kit fingerprints, Louvain communities, and an explanation for every link it draws. |
+| [**Revenue Intelligence System**](https://github.com/Arjun111223/revenue-intelligence-system) | Retail BI on 541,909 transactions: explains why revenue moved, forecasts, segments customers, and answers plain-English questions, rejecting any number that does not trace back to a real query. |
+| [**AI SOC Copilot**](https://github.com/Arjun111223/ai-soc-copilot) | Raw logs to incident report: SIEM detections, an ML escalation score, RAG over response playbooks, and a policy gate on every proposed action. |
 
 ### Four tracks, one habit
 
 | 🧠 AI | 📈 ML | 🛡️ Security | ⚙️ Systems |
 |---|---|---|---|
-| [Hybrid RAG engine](https://github.com/Arjun111223/ai-01-rag-engine) | [Real-time fraud detection](https://github.com/Arjun111223/ml-01-realtime-fraud-detection) | [ML network IDS](https://github.com/Arjun111223/sec-01-network-ids) | [Raft KV store](https://github.com/Arjun111223/sw-01-raft-kv-store) |
-| [Agent orchestrator](https://github.com/Arjun111223/ai-02-agent-orchestrator) | [MLOps pipeline](https://github.com/Arjun111223/ml-02-mlops-pipeline) | [SAST taint analyzer](https://github.com/Arjun111223/sec-02-sast-taint-analyzer) | [Event streaming broker](https://github.com/Arjun111223/sw-02-event-streaming-broker) |
-| [Transformer from scratch](https://github.com/Arjun111223/ai-03-transformer-from-scratch) | [Drift monitoring](https://github.com/Arjun111223/ml-03-drift-monitoring) | [Zero-trust auth](https://github.com/Arjun111223/sec-03-zero-trust-auth) | [API gateway](https://github.com/Arjun111223/sw-03-api-gateway) |
-| [LLM eval & red-team](https://github.com/Arjun111223/ai-04-llm-eval-redteam) | [Two-tower recommender](https://github.com/Arjun111223/ml-04-two-tower-recsys) | [SIEM threat hunting](https://github.com/Arjun111223/sec-04-siem-threat-hunting) | [SQL query engine](https://github.com/Arjun111223/sw-04-sql-query-engine) |
+| [Hybrid RAG engine](https://github.com/Arjun111223/hybrid-rag-engine) | [Real-time fraud detection](https://github.com/Arjun111223/realtime-fraud-detection) | [ML network IDS](https://github.com/Arjun111223/network-intrusion-detection) | [Raft KV store](https://github.com/Arjun111223/raft-kv-store) |
+| [Agent orchestrator](https://github.com/Arjun111223/agent-orchestrator) | [MLOps pipeline](https://github.com/Arjun111223/mlops-pipeline) | [SAST taint analyzer](https://github.com/Arjun111223/sast-taint-analyzer) | [Event streaming broker](https://github.com/Arjun111223/event-streaming-broker) |
+| [Transformer from scratch](https://github.com/Arjun111223/transformer-from-scratch) | [Drift monitoring](https://github.com/Arjun111223/ml-drift-monitoring) | [Zero-trust auth](https://github.com/Arjun111223/zero-trust-auth) | [API gateway](https://github.com/Arjun111223/api-gateway) |
+| [LLM eval & red-team](https://github.com/Arjun111223/llm-eval-redteam) | [Two-tower recommender](https://github.com/Arjun111223/two-tower-recommender) | [SIEM threat hunting](https://github.com/Arjun111223/siem-threat-hunting) | [SQL query engine](https://github.com/Arjun111223/sql-query-engine) |
 
-Where they meet: [**AI SOC Copilot**](https://github.com/Arjun111223/x-01-ai-soc-copilot) (AI + security) and [**Secure MLOps Platform**](https://github.com/Arjun111223/x-02-secure-mlops-platform) (ML + security + software).
+Where they meet: [**AI SOC Copilot**](https://github.com/Arjun111223/ai-soc-copilot) (AI + security) and [**Secure MLOps Platform**](https://github.com/Arjun111223/secure-mlops-platform) (ML + security + software).
 
 ### Toolkit
 

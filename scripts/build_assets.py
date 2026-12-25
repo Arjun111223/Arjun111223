@@ -284,7 +284,7 @@ def raft():
         '<circle cx="30" cy="276" r="6" fill="none" stroke="%s" stroke-width="2"/><text x="42" y="280">election timer</text></g>'
         % (INK2, CYAN, LIME, VIOLET)
     )
-    card("card-raft.svg", "sw-01 / raft-kv-store", "Raft consensus, built from the paper", "SYSTEMS", CYAN, "".join(parts),
+    card("card-raft.svg", "raft-kv-store", "Raft consensus, built from the paper", "SYSTEMS", CYAN, "".join(parts),
          "Heartbeats reset each follower's election timer; entries commit once a majority has them.")
 
 
@@ -444,7 +444,7 @@ def radar():
         '<text class="mono" x="296" y="275" font-size="11.5" fill="%s">2,090 events <tspan fill="%s">\u2192</tspan> 14 detections '
         '<tspan fill="%s">\u2192</tspan> <tspan fill="%s" font-weight="700">2 incidents</tspan></text>' % (INK2, CYAN, CYAN, LIME)
     )
-    card("card-siem.svg", "sec-04 / siem-threat-hunting", "A 7-stage intrusion, found", "SECURITY", PINK, "".join(parts),
+    card("card-siem.svg", "siem-threat-hunting", "A 7-stage intrusion, found", "SECURITY", PINK, "".join(parts),
          "UEBA baselines and 8 detection rules over 7 days of auth, process, network and cloud logs.")
 
 
